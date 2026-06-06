@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>שוויץ קיץ 2026 — מסלול משפחתי</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&family=Assistant:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --swiss-red: #D40000;
+    --swiss-dark: #1a1a2e;
+    --swiss-navy: #16213e;
+    --swiss-blue: #0f3460;
+    --swiss-ice: #e8f4fd;
+    --swiss-snow: #f7fafc;
+    --swiss-gold: #c9a84c;
+    --swiss-green: #2d6a4f;
+    --accent: #e63946;
+    --text-main: #1a1a2e;
+    --text-muted: #6b7280;
+    --border: #e5e7eb;
+    --card-bg: #ffffff;
+    --page-bg: #f0f4f8;
+    --tag-bg: #f1f5f9;
+    --section-spacing: 1.5rem;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    overflow-x: hidden;
+    font-family: 'Heebo', 'Assistant', sans-serif;
+    background: var(--page-bg);
+    color: var(--text-main);
+    font-size: 15px;
+    line-height: 1.6;
+    direction: rtl;
+  }
+
+  /* HEADER */
+  .hero {
+    background: linear-gradient(160deg, #1a1a2e 0%, #D40000 100%);
+    color: white;
+    padding: 2.5rem 1.25rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+  .hero-flag {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+  .hero h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 0.25rem;
+  }
+  .hero-sub {
+    font-size: 0.95rem;
+    opacity: 0.8;
+    margin-bottom: 1.25rem;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .hero-stat {
+    background: rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  /* NAV TABS */
+  .nav-scroll {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-scroll::-webkit-scrollbar { display: none; }
+  .nav-tabs {
+    display: flex;
+    white-space: nowrap;
+    padding: 0 0.5rem;
+    gap: 0;
+    min-width: max-content;
+  }
+  .nav-tab {
+    padding: 0.75rem 0.875rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 2.5px solid transparent;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .nav-tab.active, .nav-tab:hover {
+    color: var(--swiss-red);
+    border-bottom-color: var(--swiss-red);
+  }
+
+  /* MAIN CONTAINER */
+  .container { padding: 0 0 calc(3rem + env(safe-area-inset-bottom, 0)); max-width: 700px; margin: 0 auto; }
+
+  /* CITY HEADER */
+  .city-name  { font-size: 1.15rem; font-weight: 700; line-height: 1.2; }
+  .city-block {
+    margin-top: 1.5rem;
+    padding: 0 1rem;
+  }
+
+
+  .city-hotel {
+    background: var(--swiss-red);
+    color: white;
+    padding: 0.6rem 1.25rem;
+    font-size: 0.82rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .city-hotel a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .city-hotel-icon { font-size: 1rem; opacity: 0.85; }
+
+  /* DAY CARD */
+  .day-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-top: none;
+    overflow: hidden;
+  }
+  .day-card:last-of-type {
+    border-radius: 0 0 14px 14px;
+    margin-bottom: 0.5rem;
+  }
+  .day-header {
+    padding: 0.8rem 1.25rem;
+    background: var(--swiss-snow);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .day-label {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--swiss-dark);
+  }
+  .day-badge {
+    font-size: 0.72rem;
+    background: var(--swiss-red);
+    color: white;
+    padding: 0.2rem 0.55rem;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+  .day-badge.alt { background: var(--swiss-green); }
+  .day-badge.blue { background: var(--swiss-blue); }
+
+  /* ACTIVITY */
+  .activities { padding: 0.75rem 1.25rem 1rem; }
+  .activity {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid #f1f5f9;
+    align-items: flex-start;
+  }
+  .activity:last-child { border-bottom: none; padding-bottom: 0; }
+  .act-icon {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .act-icon.transport { background: #dbeafe; }
+  .act-icon.sight { background: #dcfce7; }
+  .act-icon.food { background: #fef3c7; }
+  .act-icon.activity { background: #fce7f3; }
+  .act-icon.hotel { background: #f3e8ff; }
+  .act-icon.tip { background: #fff7ed; }
+  .act-body {
+    overflow-x: hidden; flex: 1; min-width: 0; }
+  .act-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--swiss-dark);
+    line-height: 1.4;
+    word-break: break-word;
+  }
+  .act-desc {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+
+  /* LINK BUTTONS */
+  .link-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+  }
+  .btn-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    gap: 0.3rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid;
+    transition: all 0.15s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn-link:active { opacity: 0.7; transform: scale(0.97); }
+  .btn-ticket {
+    background: #fef9ec;
+    color: #92400e;
+    border-color: #fcd34d;
+  }
+  .btn-map {
+    background: #eff6ff;
+    color: #1e40af;
+    border-color: #93c5fd;
+  }
+  .btn-web {
+    background: #f0fdf4;
+    color: #14532d;
+    border-color: #86efac;
+  }
+
+  .btn-weather {
+    background: #f0f9ff;
+    color: #0369a1;
+    border-color: #7dd3fc;
+  }
+  .btn-ta {
+    background: #f0faf8;
+    color: #00aa6c;
+    border-color: #00aa6c;
+  }
+  .btn-rest {
+    background: #fdf2f8;
+    color: #831843;
+    border-color: #f9a8d4;
+  }
+
+  /* SPLIT ACTIVITY */
+  .split-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    margin: 0.4rem 0;
+  }
+  .split-card {
+    background: var(--tag-bg);
+    border-radius: 10px;
+    padding: 0.65rem 0.75rem;
+  }
+  .split-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--swiss-red);
+    margin-bottom: 0.3rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .split-item {
+    font-size: 0.8rem;
+    color: var(--text-main);
+    line-height: 1.5;
+  }
+
+  /* WEATHER BACKUP */
+  .weather-table-wrap {
+    margin: 1.5rem 1rem 0;
+    background: white;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .weather-table-title {
+    background: var(--swiss-blue);
+    color: white;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .weather-row {
+    display: flex;
+    align-items: center;
+    padding: 0.7rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    gap: 0.75rem;
+  }
+  .weather-row:last-child { border-bottom: none; }
+  .weather-cond {
+    width: 130px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--swiss-dark);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .weather-act {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    flex: 1;
+  }
+
+  /* HOTEL TABLE */
+  .hotel-table-wrap {
+    margin: 1.5rem 1rem 0;
+    background: white;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .hotel-table-title {
+    background: var(--swiss-dark);
+    color: white;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .hotel-row {
+    display: flex;
+    align-items: flex-start;
+    padding: 0.8rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    gap: 0.75rem;
+  }
+  .hotel-row:last-child { border-bottom: none; }
+  .hotel-dates-col {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--swiss-red);
+    min-width: 70px;
+    flex-shrink: 0;
+    line-height: 1.4;
+    padding-top: 2px;
+  }
+  .hotel-info { flex: 1; }
+  .hotel-city {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--swiss-dark);
+  }
+  .hotel-name {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 1px;
+  }
+  .hotel-links { margin-top: 0.4rem; display: flex; gap: 0.35rem; flex-wrap: wrap; }
+
+  /* TIP BOX */
+  .tip-box {
+    word-break: break-word;
+    margin: 0.75rem 1.25rem;
+    background: linear-gradient(135deg, #fff7ed, #fef3c7);
+    border: 1px solid #fcd34d;
+    border-radius: 10px;
+    padding: 0.65rem 0.875rem;
+    font-size: 0.8rem;
+    color: #78350f;
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+  .tip-box-icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+
+  /* SECTION DIVIDER */
+  .section-divider {
+    text-align: center;
+    margin: 2rem 1rem 0.5rem;
+    position: relative;
+  }
+  .section-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 0; left: 0;
+    height: 1px;
+    background: var(--border);
+  }
+  .section-divider span {
+    position: relative;
+    background: var(--page-bg);
+    padding: 0 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* STICKY BACK-TO-TOP */
+  .back-top {
+    padding-bottom: env(safe-area-inset-bottom, 0);
+    position: fixed;
+    bottom: 1.25rem;
+    left: 1.25rem;
+    background: var(--swiss-dark);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 44px; height: 44px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+  }
+  .back-top.visible { display: flex; }
+
+  /* RESPONSIVE */
+  @media (max-width: 360px) {
+    .hero h1 { font-size: 1.5rem; }
+    .split-grid { grid-template-columns: 1fr; }
+    .nav-tab { padding: 0.75rem 0.7rem; font-size: 0.78rem; }
+  }
+
+  a { color: inherit; }
+  .section-anchor { scroll-margin-top: 52px; }
+
+  /* HOTEL FOOTER */
+  .hotel-footer {
+    background: #fdf2f2;
+    border-top: 1px solid #fcd5d5;
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    overflow: hidden;
+    min-height: 72px;
+  }
+  .hotel-footer-img-link {
+    flex-shrink: 0;
+    width: 90px;
+    overflow: hidden;
+    display: block;
+  }
+  .hotel-footer-img {
+    width: 90px;
+    height: 100%;
+    min-height: 72px;
+    object-fit: cover;
+    display: block;
+  }
+  .hotel-footer-info {
+    flex: 1;
+    padding: 0.45rem 0.85rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.4rem;
+    min-width: 0;
+  }
+  .hotel-footer-label {
+    font-size: 0.78rem;
+    color: #7f1d1d;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .hotel-footer-links {
+    display: flex;
+    gap: 0.3rem;
+    flex-wrap: wrap;
+  }
+
+
+  .city-title {
+    border-radius: 14px 14px 0 0;
+    padding: 1.1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: white;
+  }
+  .city-emoji { font-size: 1.8rem; flex-shrink: 0; }
+  .city-name  { font-size: 1.2rem; font-weight: 700; line-height: 1.2; }
+  .city-dates { font-size: 0.8rem; opacity: 0.8; margin-top: 3px; }
+
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="hero-flag">🇨🇭</span>
+  <h1>שוויץ — קיץ 2026</h1>
+  <div class="hero-sub">14–26 באוגוסט · 10 מטיילים · 13 לילות</div>
+  <div class="hero-stats">
+    <div class="hero-stat">🏨 5 מלונות</div>
+    <div class="hero-stat">🏔️ 5 ערים</div>
+    <div class="hero-stat">🚡 פסגות & רכבלים</div>
+    <div class="hero-stat">🎢 Europa Park</div>
+  </div>
+</div>
+
+<!-- STICKY NAV -->
+<nav class="nav-scroll" id="mainNav">
+  <div class="nav-tabs">
+    <a href="#lucerne" class="nav-tab active">🏰 לוצרן</a>
+    <a href="#zermatt" class="nav-tab">⛰️ צרמט</a>
+    <a href="#interlaken" class="nav-tab">🏔️ אינטרלאקן</a>
+    <a href="#basel" class="nav-tab">🎭 באזל</a>
+    <a href="#zurich" class="nav-tab">🌊 ציריך</a>
+    <a href="#hotels" class="nav-tab">🏨 מלונות</a>
+    <a href="#weather" class="nav-tab">🌤️ מזג אוויר</a>
+  </div>
+</nav>
+
+<div class="container">
+
+<!-- ═══════════ LUCERNE ═══════════ -->
+<div id="lucerne" class="section-anchor">
+  <div class="section-divider"><span>לוצרן</span></div>
+
+  <div class="city-block">
+    <div class="city-title" style="background: linear-gradient(135deg, #1a3050 0%, #2a5a8a 100%)">
+      <div class="city-title-inner">
+        <span class="city-emoji">🏰</span>
+        <div>
+          <div class="city-name">לוצרן (Lucerne)</div>
+          <div class="city-dates">14–16 באוגוסט · 2 לילות</div>
+        </div>
+      </div>
+    </div>
+    <div class="city-hotel">
+      <span class="city-hotel-icon">🏨</span>
+      <a href="https://www.hotelcontinental.ch/" target="_blank">Hotel Continental Park ↗</a>
+      <a href="https://maps.google.com/?q=Hotel+Continental+Park+Lucerne" target="_blank" class="btn-link btn-map" style="font-size:0.7rem;">📍 מפה</a>
+    
+      <a href="https://www.accuweather.com/en/ch/lucerne/313099/weather-forecast/313099" target="_blank" class="btn-link btn-weather" style="font-size:0.7rem;">🌤️ מזג אוויר</a>
+    </div>
+
+    <!-- Day 1 -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-label">יום שישי 14/08 — הגעה לוצרן</div>
+        <span class="day-badge">יום 1</span>
+      </div>
+      <div class="activities">
+        <div class="activity">
+          <div class="act-icon transport">✈️</div>
+          <div class="act-body">
+            <div class="act-title">הגעה לשוויץ — נסיעה ברכב ללוצרן</div>
+            <div class="act-desc">מנמל התעופה ציריך נסיעת רכב ישירה ללוצרן — כ-50 דקות (65 ק"מ). חניה במלון או חניון מרכזי.</div>
+            <div class="link-row">
+              <a href="https://maps.google.com/maps?saddr=Zurich+Airport&daddr=Hotel+Continental+Park+Lucerne" target="_blank" class="btn-link btn-map">📍 ניווט: שדה התעופה ← Hotel Continental Park</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="activity">
+          <div class="act-icon sight">🌉</div>
+          <div class="act-body">
+            <div class="act-title">Kapellbrücke — גשר הקפלה</div>
+            <div class="act-desc">הגשר הכיסוי העתיק ביותר באירופה (1333), ציורים היסטוריים בתקרה. כניסה חופשית.</div>
+            <div class="link-row">
+              <a href="https://maps.google.com/?q=Kapellbrücke+Lucerne" target="_blank" class="btn-link btn-map">📍 מפה</a>
+              <a href="https://www.luzern.com/en/attractions/kapellbruecke/" target="_blank" class="btn-link btn-web">🌐 מידע</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="activity">
+          <div class="act-icon sight">🚢</div>
+          <div class="act-body">
+            <div class="act-title">שיט קצר באגם לוצרן</div>
+            <div class="act-desc">טיול ערב קצר — 1 שעה. נוף על האלפים בשקיעה. מומלץ טיסת ערב עם קוקטייל.</div>
+            <div class="link-row">
+              <a href="https://www.lakelucerne.ch/en" target="_blank" class="btn-link btn-ticket">🎫 כרטיסים לשייט</a>
+              <a href="https://maps.google.com/?q=Lucerne+Boat+Pier" target="_blank" class="btn-link btn-map">📍 נמל</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="activity">
+          <div class="act-icon food">🍽️</div>
+          <div class="act-body">
+            <div class="act-title">ארוחת ערב — מסעדות מומלצות</div>
+            <div class="act-desc">מסעדות ממוקמות היטב לקבוצה גדולה במרכז לוצרן</div>
+            <div class="link-row">
+              <a href="https://www.restaurant-rebstock.ch/" target="_blank" class="btn-link btn-rest">🍴 Rebstock (בשר/שוויצרי)</a>
+              <a href="https://www.tripadvisor.com/Restaurants-g188064-Lucerne.html" target="_blank" class="btn-link btn-ta">⭐ TripAdvisor</a>
+              <a href="https://www.wirtshaus.ch/" target="_blank" class="btn-link btn-rest">🍴 Wirtshaus (מטבח מסורתי)</a>
+              <a href="https://www.tripadvisor.com/Restaurants-g188064-Lucerne.html" target="_blank" class="btn-link btn-ta">⭐ TripAdvisor</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+      <div class="hotel-footer">
+        <a href="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/02/3b/a7/50/hotel-continental-park.jpg?w=600&h=400&s=1" target="_blank" class="hotel-footer-img-link">
+          <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/02/3b/a7/50/hotel-continental-park.jpg?w=600&h=400&s=1" alt="Hotel Continental Park — לוצרן" class="hotel-footer-img" onerror="this.parentElement.style.display='none'">
+        </a>
+        <div class="hotel-footer-info">
+          <span class="hotel-footer-label">🛏️ לינה: Hotel Continental Park — לוצרן</span>
+          <div class="hotel-footer-links">
+            <a href="https://www.hotelcontinental.ch/" target="_blank" class="btn-link btn-web" style="font-size:0.7rem;">🌐 אתר</a>
+            <a href="https://maps.google.com/maps?daddr=Hotel+Continental+Park+Lucerne" target="_blank" class="btn-link btn-map" style="font-size:0.7rem;">📍 ניווט</a>
+            <a href="https://www.tripadvisor.com/Hotel_Review-g188064-d225065-Reviews-Hotel_Continental_Park-Lucerne.html" target="_blank" class="btn-link btn-ta" style="font-size:0.7rem;">⭐ TripAdvisor</a>
+          </div>
+        </div>
+      </div>
+    <!-- Day 2 -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-label">יום שבת 15/08 — Pilatus Golden Round Trip</div>
+        <span class="day-badge blue">יום 2</span>
+      </div>
+
+      <div class="tip-box">
+        <span class="tip-box-icon">💡</span>
+        <span>הזמינו כרטיסי Pilatus מראש! בעונת הקיץ הרכבת מתמלאת. Golden Round Trip = שיט + רכבת שיניים + רכבל. מחיר כ-CHF 72 למבוגר.</span>
+      </div>
+
+      <div class="activities">
+        <div class="activity">
+          <div class="act-icon activity">🚢</div>
+          <div class="act-body">
+            <div class="act-title">שיט באגם לוצרן → Alpnachstad</div>
+            <div class="act-desc">כ-90 דקות שיט נוף. צאו מנמל לוצרן בבוקר — כ-08:00–09:00</div>
+            <div class="link-row">
+              <a href="https://www.pilatus.ch/en/discover/golden-round-trip" target="_blank" class="btn-link btn-ticket">🎫 Pilatus Golden Round Trip</a>
+              <a href="https://maps.google.com/?q=Lucerne+Lake+Boat+Pier" target="_blank" class="btn-link btn-map">📍 נמל יציאה</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="activity">
+          <div class="act-icon activity">🏔️</div>
+          <div class="act-body">
+            <div class="act-title">רכבת השיניים לפסגת פילטוס (2,132 מ')</div>
+            <div class="act-desc">הרכבת השיניים התלולה בעולם — 48% שיפוע! תצפיות מדהימות, מסעדה בפסגה.</div>
+            <div class="link-row">
+              <a href="https://www.pilatus.ch/en" target="_blank" class="btn-link btn-web">🌐 אתר Pilatus</a>
+              <a href="https://maps.google.com/?q=Pilatus+Kulm+Lucerne" target="_blank" class="btn-link btn-map">📍 מפה</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="activity">
+          <div class="act-icon food">🍽️</div>
+          <div class="act-body">
+            <div class="act-title">ארוחת צהריים בפסגת פילטוס</div>
+            <div class="act-desc">מסעדת Pilatus-Kulm עם נוף 360°. מומלץ להזמין מקום מראש בקיץ!</div>
+            <div class="link-row">
+              <a href="https://www.pilatus.ch/en/experience/restaurants" target="_blank" class="btn-link btn-rest">🍴 הזמנת שולחן</a>
+              <a href="https://www.tripadvisor.com/Restaurants-g188064-Lucerne.html" target="_blank" class="btn-link btn-ta">⭐ TripAdvisor</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="activity">
+          <div class="act-icon activity">🔀</div>
+          <div class="act-body">
+            <div class="act-title">פיצול — ירידה ברכבל</div>
+            <div class="act-desc">אפשרות לפיצול קבוצה לפי גיל/חשק</div>
+            <div class="split-grid">
+              <div class="split-card">
+                <div class="split-label">👴 סבא וסבתא</div>
+                <div class="split-item">תצפיות שקטות, קפה חם, ישיבה בנוף</div>
+              </div>
+              <div class="split-card">
+                <div class="split-label">🧗 צעירים</div>
+                <div class="split-item">Fräkmüntegg — פארק חבלים + מגלשת הרים</div>
+                <div class="link-row" style="margin-top:0.35rem;">
+                  <a href="https://www.pilatus.ch/en/experience/frakmuentegg" target="_blank" class="btn-link btn-ticket" style="font-size:0.72rem;">🎫 כרטיסים</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+      <div class="hotel-footer">
+        <a href="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/18/e3/b3/f8/backstage-hotel-zermatt.jpg?w=600&h=400&s=1" target="_blank" class="hotel-footer-img-link">
+          <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/18/e3/b3/f8/backstage-hotel-zermatt.jpg?w=600&h=400&s=1" alt="Backstage Hotel Serviced Apartments — צרמט" class="hotel-footer-img" onerror="this.parentElement.style.display='none'">
+        </a>
+        <div class="hotel-footer-info">
+          <span class="hotel-footer-label">🛏️ לינה: Backstage Hotel Serviced Apartments — צרמט</span>
+          <div class="hotel-footer-links">
+            <a href="https://www.backstagehotel.ch/" target="_blank" class="btn-link btn-web" style="font-size:0.7rem;">🌐 אתר</a>
+            <a href="https://maps.google.com/maps?daddr=Backstage+Hotel+Zermatt" target="_blank" class="btn-link btn-map" style="font-size:0.7rem;">📍 ניווט</a>
+            <a href="https://www.tripadvisor.com/Hotel_Review-g188079-d589502-Reviews-Backstage_Hotel_Vernissage-Zermatt_Canton_of_Valais.html" target="_blank" class="btn-link btn-ta" style="font-size:0.7rem;">⭐ TripAdvisor</a>
+          </div>
+        </div>
+      </div>
+<!-- ═══════════ ZERMATT ═══════════ -->
+<div id="zermatt" class="section-anchor">
+  <div class="section-divider"><span>צרמט</span></div>
+
+  <div class="city-block">
+        <div class="city-title" style="background: linear-gradient(135deg, #0f1e35 0%, #1a3a5a 100%)">
+      <div class="city-title-inner">
+        <span class="city-emoji">⛰️</span>
+        <div>
+          <div class="city-name">צרמט (Zermatt)</div>
+          <div class="city-dates">16–18 באוגוסט · 2 לילות</div>
+        </div>
+    </div>
+    </div>
+    <div class="city-hotel">
+      <span class="city-hotel-icon">🏨</span>
+      <a href="https://www.backstagehotel.ch/" target="_blank">Backstage Hotel Serviced Apartments ↗</a>
+      <a href="https://maps.google.com/?q=Backstage+Hotel+Zermatt" target="_blank" class="btn-link btn-map" style="font-size:0.7rem;">📍 מפה</a>
+    
+      <a href="https://www.accuweather.com/en/ch/zermatt/313254/weather-forecast/313254" target="_blank" class="btn-link btn-weather" style="font-size:0.7rem;">🌤️ מזג אוויר</a>
+    </div>
+
+    <!-- Day 3 -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-label">יום ראשון 16/08 — לוצרן → צרמט</div>
+        <span class="day-badge">יום 3</span>
+      </div>
+
+      <div class="tip-box">
+        <span class="tip-box-icon">🚗</span>
+        <span>צרמט היא עיירה ללא רכבים פרטיים! חנו ב-Täsch (חניה בתשלום) ועלו ברכבת ל-Zermatt — 12 דקות, כ-CHF 4 לנסיעה. <a href="https://www.matterhornterminal.ch/" target="_blank" style="color:#92400e;">Matterhorn Terminal Täsch</a></span>
+      </div>
+
+      <div class="activities">
+        <div class="activity">
+          <div class="act-icon transport">🏔️</div>
+          <div class="act-body">
+            <div class="act-title">Grimsel Pass — מעבר הרים (2,164 מ')</div>
+            <div class="act-desc">אחת הנסיעות הציוריות ביותר בשוויץ. מומלץ לצאת מלוצרן בבוקר מוקדם.</div>
+            <div class="link-row">
+              <a href="https://maps.google.com/?q=Grimsel+Pass+Switzerland" target="_blank" class="btn-link btn-map">📍 Grimsel Pass</a>
+              <a href="https://maps.google.com/?q=Furka+Pass+Switzerland" target="_blank" class="btn-link btn-map">📍 Furka Pass</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="activity">
+          <div class="act-icon sight">🧊</div>
+          <div class="act-body">
+            <div class="act-title">קרחון Rhône — עצירה קצרה</div>
+            <div class="act-desc">ניתן לכנס לתוך הקרחון (מנהרת קרח) — מומלץ להביא שכבה חמה. כניסה בתשלום.</div>
+            <div class="link-row">
+              <a href="https://www.gletscher.ch/en/" target="_blank" class="btn-link btn-ticket">🎫 כרטיסי קרחון</a>
+              <a href="https://maps.google.com/?q=Rhône+Glacier+Switzerland" target="_blank" class="btn-link btn-map">📍 מפה</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="activity">
+          <div class="act-icon sight">🏔️</div>
+          <div class="act-body">
+            <div class="act-title">ערב בצרמט — עיירה ללא רכבים</div>
+            <div class="act-desc">הליכה בעיירה הציורית, ויטרינות עם ציוד טיולים, נוף ל-Matterhorn בשקיעה</div>
+            <div class="link-row">
+              <a href="https://maps.google.com/?q=Zermatt+Village+Center" target="_blank" class="btn-link btn-map">📍 מרכז צרמט</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="activity">
+          <div class="act-icon food">🍽️</div>
+          <div class="act-body">
+            <div class="act-title">ארוחת ערב — מסעדות מומלצות בצרמט</div>
+            <div class="link-row">
+              <a href="https://www.whymper-stube.ch/" target="_blank" class="btn-link btn-rest">🍴 Whymper-Stube (פונדו!)</a>
+              <a href="https://www.tripadvisor.com/Restaurants-g188079-Zermatt_Canton_of_Valais.html" target="_blank" class="btn-link btn-ta">⭐ TripAdvisor</a>
+              <a href="https://www.zermatt.ch/en/restaurants" target="_blank" class="btn-link btn-rest">🍴 כל המסעדות</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+      <div class="hotel-footer">
+        <a href="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/18/e3/b3/f8/backstage-hotel-zermatt.jpg?w=600&h=400&s=1" target="_blank" class="hotel-footer-img-link">
+          <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/18/e3/b3/f8/backstage-hotel-zermatt.jpg?w=600&h=400&s=1" alt="Backstage Hotel Serviced Apartments — צרמט" class="hotel-footer-img" onerror="this.parentElement.style.display='none'">
+        </a>
+        <div class="hotel-footer-info">
+          <span class="hotel-footer-label">🛏️ לינה: Backstage Hotel Serviced Apartments — צרמט</span>
+          <div class="hotel-footer-links">
+            <a href="https://www.backstagehotel.ch/" target="_blank" class="btn-link btn-web" style="font-size:0.7rem;">🌐 אתר</a>
+            <a href="https://maps.google.com/maps?daddr=Backstage+Hotel+Zermatt" target="_blank" class="btn-link btn-map" style="font-size:0.7rem;">📍 ניווט</a>
+            <a href="https://www.tripadvisor.com/Hotel_Review-g188079-d589502-Reviews-Backstage_Hotel_Vernissage-Zermatt_Canton_of_Valais.html" target="_blank" class="btn-link btn-ta" style="font-size:0.7rem;">⭐ TripAdvisor</a>
+          </div>
+        </div>
+      </div>
+    <!-- Day 4 -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-label">יום שני 17/08 — Gornergrat + Riffelsee</div>
+        <span class="day-badge blue">יום 4</span>
+      </div>
+
+      <div class="tip-box">
+        <span class="tip-box-icon">💡</span>
+        <span>קנו Swiss Travel Pass או Zermatt Card מראש לחיסכון משמעותי. רכבת Gornergrat כ-CHF 44 הלוך-חזור. הזמינו כרטיסי Riffelalp מראש בעונת שיא.</span>
+      </div>
+
+      <div class="activities">
+        <div class="activity">
+          <div class="act-icon activity">🚂</div>
+          <div class="act-body">
+            <div class="act-title">רכבת Gornergrat (3,089 מ') — תצפית מטרהורן</div>
+            <div class="act-desc">הרכבת הגבוהה בשוויץ — פתוחה. נוף ל-29 פסגות מעל 4,000 מ' כולל מטרהורן. מומלץ בבוקר מוקדם לפני ענני הצהריים.</div>
+            <div class="link-row">
+              <a href="https://www.gornergrat.ch/en/" target="_blank" class="btn-link btn-ticket">🎫 כרטיסים Gornergrat</a>
+              <a href="https://maps.google.com/?q=Gornergrat+Station+Zermatt" target="_blank" class="btn-link btn-map">📍 תחנה</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="activity">
+          <div class="act-icon sight">🏞️</div>
+          <div class="act-body">
+            <div class="act-title">אגם Riffelsee — השתקפות המטרהורן</div>
+            <div class="act-desc">ירידה ברגל מ-Rotenboden (עצירה ברכבת) לאגם הקטן — 20 דקות הליכה קלה. תמונה האייקונית של שוויץ!</div>
+            <div class="link-row">
+              <a href="https://maps.google.com/?q=Riffelsee+Zermatt" target="_blank" class="btn-link btn-map">📍 מפה</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="activity">
+          <div class="act-icon activity">🔀</div>
+          <div class="act-body">
+            <div class="act-title">אם נשאר זמן — Sunnegga + אגם Leisee</div>
+            <div class="act-desc">פיצול אופציונלי לסיום היום</div>
+            <div class="split-grid">
+              <div class="split-card">
+                <div class="split-label">👶 ילדים</div>
+                <div class="split-item">Wolli Park + אגם Leisee — שחייה ומשחקים</div>
+              </div>
+              <div class="split-card">
+                <div class="split-label">🧓 מבוגרים</div>
+                <div class="split-item">Sunnegga (2,288 מ') — תצפיות ושקט</div>
+              </div>
+            </div>
+            <div class="link-row" style="margin-top:0.5rem;">
+              <a href="https://www.zermatt.ch/en/mountains/sunnegga" target="_blank" class="btn-link btn-ticket">🎫 Sunnegga</a>
+              <a href="https://maps.google.com/?q=Sunnegga+Zermatt" target="_blank" class="btn-link btn-map">📍 מפה</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+      <div class="hotel-footer">
+        <a href="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/e7/56/99/hotel-bellevue-interlaken.jpg?w=600&h=400&s=1" target="_blank" class="hotel-footer-img-link">
+          <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/e7/56/99/hotel-bellevue-interlaken.jpg?w=600&h=400&s=1" alt="Boutique Hotel Bellevue — אינטרלאקן" class="hotel-footer-img" onerror="this.parentElement.style.display='none'">
+        </a>
+        <div class="hotel-footer-info">
+          <span class="hotel-footer-label">🛏️ לינה: Boutique Hotel Bellevue — אינטרלאקן</span>
+          <div class="hotel-footer-links">
+            <a href="https://www.hotel-bellevue-interlaken.ch/" target="_blank" class="btn-link btn-web" style="font-size:0.7rem;">🌐 אתר</a>
+            <a href="https://maps.google.com/maps?daddr=Hotel+Bellevue+Interlaken" target="_blank" class="btn-link btn-map" style="font-size:0.7rem;">📍 ניווט</a>
+            <a href="https://www.tripadvisor.com/Hotel_Review-g188063-d228572-Reviews-Hotel_Bellevue-Interlaken.html" target="_blank" class="btn-link btn-ta" style="font-size:0.7rem;">⭐ TripAdvisor</a>
+          </div>
+        </div>
+      </div>
+<!-- ═══════════ INTERLAKEN ═══════════ -->
+<div id="interlaken" class="section-anchor">
+  <div class="section-divider"><span>אינטרלאקן</span></div>
+
+  <div class="city-block">
+        <div class="city-title" style="background: linear-gradient(135deg, #162840 0%, #1e5c32 100%)">
+      <div class="city-title-inner">
+        <span class="city-emoji">🏔️</span>
+        <div>
+          <div class="city-name">אינטרלאקן (Interlaken)</div>
+          <div class="city-dates">18–22 באוגוסט · 4 לילות</div>
+        </div>
+    </div>
+    </div>
+    <div class="city-hotel">
+      <span class="city-hotel-icon">🏨</span>
+      <a href="https://www.hotel-bellevue-interlaken.ch/" target="_blank">Boutique Hotel Bellevue ↗</a>
+      <a href="https://maps.google.com/?q=Hotel+Bellevue+Interlaken" target="_blank" class="btn-link btn-map" style="font-size:0.7rem;">📍 מפה</a>
+    
+      <a href="https://www.accuweather.com/en/ch/interlaken/313087/weather-forecast/313087" target="_blank" class="btn-link btn-weather" style="font-size:0.7rem;">🌤️ מזג אוויר</a>
+    </div>
+
+    <!-- Day 5 -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-label">יום שלישי 18/08 — צרמט → אינטרלאקן</div>
+        <span class="day-badge">יום 5</span>
+      </div>
+      <div class="activities">
+        <div class="activity">
+          <div class="act-icon sight">🌊</div>
+          <div class="act-body">
+            <div class="act-title">עצירה ב-Iseltwald — המזח המפורסם</div>
+            <div class="act-desc">המזח שהפך לפנומן ויראלי (מסדרת "Crash Landing on You"). מומלץ לפנות בוקר לפני ההמונים. כניסה בתשלום קטן.</div>
+            <div class="link-row">
+              <a href="https://maps.google.com/?q=Iseltwald+Pier+Switzerland" target="_blank" class="btn-link btn-map">📍 מפה</a>
+              <a href="https://www.iseltwald.ch/" target="_blank" class="btn-link btn-web">🌐 מידע</a>
+            </div>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="act-icon food">🍦</div>
+          <div class="act-body">
+            <div class="act-title">גלידה וקפה ב-Iseltwald</div>
+            <div class="act-desc">כפרון קטן ויפהפה על שפת אגם Brienz — מסעדה ומכולת מקומית</div>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="act-icon sight">🌄</div>
+          <div class="act-body">
+            <div class="act-title">Harder Kulm — אם יש כוח (אופציה)</div>
+            <div class="act-desc">תצפית "Two Lakes Bridge" על שני האגמות. מומלץ רק עם ראות טובה. ייתכן עייפות ביום הנסיעה.</div>
+            <div class="link-row">
+              <a href="https://harderkulm.ch/en/" target="_blank" class="btn-link btn-ticket">🎫 כרטיסי Harder Kulm</a>
+              <a href="https://maps.google.com/?q=Harder+Kulm+Interlaken" target="_blank" class="btn-link btn-map">📍 מפה</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+      <div class="hotel-footer">
+        <a href="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/e7/56/99/hotel-bellevue-interlaken.jpg?w=600&h=400&s=1" target="_blank" class="hotel-footer-img-link">
+          <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/e7/56/99/hotel-bellevue-interlaken.jpg?w=600&h=400&s=1" alt="Boutique Hotel Bellevue — אינטרלאקן" class="hotel-footer-img" onerror="this.parentElement.style.display='none'">
+        </a>
+        <div class="hotel-footer-info">
+          <span class="hotel-footer-label">🛏️ לינה: Boutique Hotel Bellevue — אינטרלאקן</span>
+          <div class="hotel-footer-links">
+            <a href="https://www.hotel-bellevue-interlaken.ch/" target="_blank" class="btn-link btn-web" style="font-size:0.7rem;">🌐 אתר</a>
+            <a href="https://maps.google.com/maps?daddr=Hotel+Bellevue+Interlaken" target="_blank" class="btn-link btn-map" style="font-size:0.7rem;">📍 ניווט</a>
+            <a href="https://www.tripadvisor.com/Hotel_Review-g188063-d228572-Reviews-Hotel_Bellevue-Interlaken.html" target="_blank" class="btn-link btn-ta" style="font-size:0.7rem;">⭐ TripAdvisor</a>
+          </div>
+        </div>
+      </div>
+    <!-- Day 6 -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-label">יום רביעי 19/08 — יום פסגות</div>
+        <span class="day-badge blue">יום 6</span>
+      </div>
+
+      <div class="tip-box">
+        <span class="tip-box-icon">🌤️</span>
+        <span>בחרו תוכנית לפי מזג האוויר בבוקר! Jungfraujoch — צריך שמים פתוחים. Lauterbrunnen מעולה גם בעננות. הזמינו Jungfraujoch מראש — לעיתים נמכר.</span>
+      </div>
+
+      <div class="activities">
+        <div class="activity">
+          <div class="act-icon activity">🏔️</div>
+          <div class="act-body">
+            <div class="act-title">תוכנית A — Jungfraujoch (3,454 מ')</div>
+            <div class="act-desc">ה"גג של אירופה" — הרכבת הגבוהה באירופה. מומלץ להתחיל לפני 08:00. מחיר: CHF 145+ למבוגר. תוקפו Israeli קוד הנחה "MYSWITZERLAND".</div>
+            <div class="link-row">
+              <a href="https://www.jungfrau.ch/en-gb/jungfraujoch-top-of-europe/" target="_blank" class="btn-link btn-ticket">🎫 כרטיסי Jungfraujoch</a>
+              <a href="https://maps.google.com/?q=Jungfraujoch+Switzerland" target="_blank" class="btn-link btn-map">📍 מפה</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="activity">
+          <div class="act-icon activity">🌸</div>
+          <div class="act-body">
+            <div class="act-title">תוכנית B — Schynige Platte (1,967 מ')</div>
+            <div class="act-desc">גן פרחי אלפיני, מסלולי הליכה, נוף מדהים ופחות עמוס. נסיעה ברכבת ישנה ומקסימה מ-Wilderswil.</div>
+            <div class="link-row">
+              <a href="https://www.schynigeplatte.ch/en/" target="_blank" class="btn-link btn-ticket">🎫 כרטיסים</a>
+              <a href="https://maps.google.com/?q=Schynige+Platte+Switzerland" target="_blank" class="btn-link btn-map">📍 מפה</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="activity">
+          <div class="act-icon activity">🏞️</div>
+          <div class="act-body">
+            <div class="act-title">תוכנית C — Lauterbrunnen + Mürren + Trümmelbach</div>
+            <div class="act-desc">עמק 72 המפלים, הכפר ללא מכוניות Mürren, מפלי Trümmelbach בתוך ההר</div>
+            <div class="link-row">
+              <a href="https://www.truemmelbachfaelle.ch/en/" target="_blank" class="btn-link btn-ticket">🎫 Trümmelbach</a>
+              <a href="https://maps.google.com/?q=Lauterbrunnen+Valley+Switzerland" target="_blank" class="btn-link btn-map">📍 Lauterbrunnen</a>
+              <a href="https://maps.google.com/?q=Mürren+Switzerland" target="_blank" class="btn-link btn-map">📍 Mürren</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+      <div class="hotel-footer">
+        <a href="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/e7/56/99/hotel-bellevue-interlaken.jpg?w=600&h=400&s=1" target="_blank" class="hotel-footer-img-link">
+          <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/e7/56/99/hotel-bellevue-interlaken.jpg?w=600&h=400&s=1" alt="Boutique Hotel Bellevue — אינטרלאקן" class="hotel-footer-img" onerror="this.parentElement.style.display='none'">
+        </a>
+        <div class="hotel-footer-info">
+          <span class="hotel-footer-label">🛏️ לינה: Boutique Hotel Bellevue — אינטרלאקן</span>
+          <div class="hotel-footer-links">
+            <a href="https://www.hotel-bellevue-interlaken.ch/" target="_blank" class="btn-link btn-web" style="font-size:0.7rem;">🌐 אתר</a>
+            <a href="https://maps.google.com/maps?daddr=Hotel+Bellevue+Interlaken" target="_blank" class="btn-link btn-map" style="font-size:0.7rem;">📍 ניווט</a>
+            <a href="https://www.tripadvisor.com/Hotel_Review-g188063-d228572-Reviews-Hotel_Bellevue-Interlaken.html" target="_blank" class="btn-link btn-ta" style="font-size:0.7rem;">⭐ TripAdvisor</a>
+          </div>
+        </div>
+      </div>
+    <!-- Day 7 -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-label">יום חמישי 20/08 — Grindelwald First + Bachalpsee</div>
+        <span class="day-badge alt">יום 7</span>
+      </div>
+      <div class="activities">
+        <div class="activity">
+          <div class="act-icon activity">🚡</div>
+          <div class="act-body">
+            <div class="act-title">Grindelwald First — First Cliff Walk</div>
+            <div class="act-desc">שביל תלוי על קצה הצוק עם מעקה זכוכית. גובה 2,167 מ'. מרהיב! מחיר גונדולה CHF 34 למבוגר.</div>
+            <div class="link-row">
+              <a href="https://www.jungfrau.ch/en-gb/grindelwald-first/" target="_blank" class="btn-link btn-ticket">🎫 כרטיסי First</a>
+              <a href="https://maps.google.com/?q=Grindelwald+First+Cable+Car" target="_blank" class="btn-link btn-map">📍 מפה</a>
+            </div>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="act-icon activity">🔀</div>
+          <div class="act-body">
+            <div class="act-title">פיצול אחרי Cliff Walk</div>
+            <div class="split-grid">
+              <div class="split-card">
+                <div class="split-label">🧗 צעירים</div>
+                <div class="split-item">הליכה לאגם Bachalpsee — 4 ק"מ הלוך, 1.5 שעות, פנורמה מושלמת</div>
+              </div>
+              <div class="split-card">
+                <div class="split-label">☕ מבוגרים</div>
+                <div class="split-item">קפה ומסעדת First עם נוף לאייגר</div>
+              </div>
+            </div>
+            <div class="link-row" style="margin-top:0.5rem;">
+              <a href="https://maps.google.com/?q=Bachalpsee+Grindelwald" target="_blank" class="btn-link btn-map">📍 Bachalpsee</a>
+              <a href="https://www.jungfrau.ch/en-gb/grindelwald-first/restaurant-first/" target="_blank" class="btn-link btn-rest">🍴 מסעדת First</a>
+              <a href="https://www.tripadvisor.com/Restaurants-g187862-Interlaken_Interlaken_Oberhasli.html" target="_blank" class="btn-link btn-ta">⭐ TripAdvisor</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+      <div class="hotel-footer">
+        <a href="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/e7/56/99/hotel-bellevue-interlaken.jpg?w=600&h=400&s=1" target="_blank" class="hotel-footer-img-link">
+          <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/e7/56/99/hotel-bellevue-interlaken.jpg?w=600&h=400&s=1" alt="Boutique Hotel Bellevue — אינטרלאקן" class="hotel-footer-img" onerror="this.parentElement.style.display='none'">
+        </a>
+        <div class="hotel-footer-info">
+          <span class="hotel-footer-label">🛏️ לינה: Boutique Hotel Bellevue — אינטרלאקן</span>
+          <div class="hotel-footer-links">
+            <a href="https://www.hotel-bellevue-interlaken.ch/" target="_blank" class="btn-link btn-web" style="font-size:0.7rem;">🌐 אתר</a>
+            <a href="https://maps.google.com/maps?daddr=Hotel+Bellevue+Interlaken" target="_blank" class="btn-link btn-map" style="font-size:0.7rem;">📍 ניווט</a>
+            <a href="https://www.tripadvisor.com/Hotel_Review-g188063-d228572-Reviews-Hotel_Bellevue-Interlaken.html" target="_blank" class="btn-link btn-ta" style="font-size:0.7rem;">⭐ TripAdvisor</a>
+          </div>
+        </div>
+      </div>
+    <!-- Day 8 -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-label">יום שישי 21/08 — Brienz + Giessbach + Ballenberg</div>
+        <span class="day-badge">יום 8</span>
+      </div>
+      <div class="activities">
+        <div class="activity">
+          <div class="act-icon sight">🚢</div>
+          <div class="act-body">
+            <div class="act-title">שיט באגם Brienz</div>
+            <div class="act-desc">אגם תכלת מדהים — אחד היפים בשוויץ. שיט ישיר ל-Giessbach.</div>
+            <div class="link-row">
+              <a href="https://www.myswitzerland.com/en-ch/destinations/brienz/" target="_blank" class="btn-link btn-ticket">🎫 כרטיסי שיט</a>
+              <a href="https://maps.google.com/?q=Brienz+Lake+Pier" target="_blank" class="btn-link btn-map">📍 נמל</a>
+            </div>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="act-icon sight">💧</div>
+          <div class="act-body">
+            <div class="act-title">מפלי Giessbach + Grandhotel Giessbach</div>
+            <div class="act-desc">מפלים נפלאים וגשרים קטנים. המלון היסטורי מ-1873 — מומלץ קפה/עוגה במרפסת עם נוף!</div>
+            <div class="link-row">
+              <a href="https://www.giessbach.ch/en/" target="_blank" class="btn-link btn-rest">🍴 Grandhotel קפה</a>
+              <a href="https://www.tripadvisor.com/Restaurants-g187862-Interlaken_Interlaken_Oberhasli.html" target="_blank" class="btn-link btn-ta">⭐ TripAdvisor</a>
+              <a href="https://maps.google.com/?q=Giessbach+Falls+Switzerland" target="_blank" class="btn-link btn-map">📍 מפה</a>
+            </div>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="act-icon sight">🏘️</div>
+          <div class="act-body">
+            <div class="act-title">מוזיאון Ballenberg — כפרים שוויצריים עתיקים</div>
+            <div class="act-desc">מוזיאון פתוח (100 דונם!) עם בתי חווה מסורתיים מכל שוויץ. מרתק לכל הגילאים. כניסה CHF 32.</div>
+            <div class="link-row">
+              <a href="https://www.ballenberg.ch/en/" target="_blank" class="btn-link btn-ticket">🎫 כרטיסי Ballenberg</a>
+              <a href="https://maps.google.com/?q=Ballenberg+Open+Air+Museum" target="_blank" class="btn-link btn-map">📍 מפה</a>
+            </div>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="act-icon activity">🪨</div>
+          <div class="act-body">
+            <div class="act-title">חלופה — Aare Gorge (גרגר הנהר)</div>
+            <div class="act-desc">מעבר על שבילי סלע מעל הגרגר הטורקיז של נהר ה-Aare. מיוחד! CHF 11 לאדם.</div>
+            <div class="link-row">
+              <a href="https://aareschlucht.ch/en/" target="_blank" class="btn-link btn-ticket">🎫 Aare Gorge</a>
+              <a href="https://maps.google.com/?q=Aare+Gorge+Switzerland" target="_blank" class="btn-link btn-map">📍 מפה</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+      <div class="hotel-footer">
+        <a href="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/e7/56/99/hotel-bellevue-interlaken.jpg?w=600&h=400&s=1" target="_blank" class="hotel-footer-img-link">
+          <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/e7/56/99/hotel-bellevue-interlaken.jpg?w=600&h=400&s=1" alt="Boutique Hotel Bellevue — אינטרלאקן" class="hotel-footer-img" onerror="this.parentElement.style.display='none'">
+        </a>
+        <div class="hotel-footer-info">
+          <span class="hotel-footer-label">🛏️ לינה: Boutique Hotel Bellevue — אינטרלאקן</span>
+          <div class="hotel-footer-links">
+            <a href="https://www.hotel-bellevue-interlaken.ch/" target="_blank" class="btn-link btn-web" style="font-size:0.7rem;">🌐 אתר</a>
+            <a href="https://maps.google.com/maps?daddr=Hotel+Bellevue+Interlaken" target="_blank" class="btn-link btn-map" style="font-size:0.7rem;">📍 ניווט</a>
+            <a href="https://www.tripadvisor.com/Hotel_Review-g188063-d228572-Reviews-Hotel_Bellevue-Interlaken.html" target="_blank" class="btn-link btn-ta" style="font-size:0.7rem;">⭐ TripAdvisor</a>
+          </div>
+        </div>
+      </div>
+<!-- ═══════════ BASEL ═══════════ -->
+<div id="basel" class="section-anchor">
+  <div class="section-divider"><span>באזל</span></div>
+
+  <div class="city-block">
+        <div class="city-title" style="background: linear-gradient(135deg, #1a1435 0%, #3a2060 100%)">
+      <div class="city-title-inner">
+        <span class="city-emoji">🎭</span>
+        <div>
+          <div class="city-name">באזל (Basel)</div>
+          <div class="city-dates">22–24 באוגוסט · 2 לילות</div>
+        </div>
+    </div>
+    </div>
+    <div class="city-hotel">
+      <span class="city-hotel-icon">🏨</span>
+      <a href="https://www.hoteld.ch/" target="_blank">Hôtel D – Basel ↗</a>
+      <a href="https://maps.google.com/?q=Hotel+D+Basel" target="_blank" class="btn-link btn-map" style="font-size:0.7rem;">📍 מפה</a>
+    
+      <a href="https://www.accuweather.com/en/ch/basel/311134/weather-forecast/311134" target="_blank" class="btn-link btn-weather" style="font-size:0.7rem;">🌤️ מזג אוויר</a>
+    </div>
+
+    <!-- Day 9 -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-label">יום שבת 22/08 — אינטרלאקן → באזל (דרך ברן)</div>
+        <span class="day-badge">יום 9</span>
+      </div>
+      <div class="activities">
+        <div class="activity">
+          <div class="act-icon sight">🐻</div>
+          <div class="act-body">
+            <div class="act-title">ברן — עצירה ביניים</div>
+            <div class="act-desc">בירת שוויץ ומורשת עולמית של יונסקו. הרחוב העתיק עם קמרונות (Lauben), שעון Zytglogge.</div>
+            <div class="link-row">
+              <a href="https://maps.google.com/?q=Rosengarten+Bern+Switzerland" target="_blank" class="btn-link btn-map">📍 Rosengarten</a>
+              <a href="https://maps.google.com/?q=Bern+Old+Town+Switzerland" target="_blank" class="btn-link btn-map">📍 העיר העתיקה</a>
+            </div>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="act-icon sight">🌊</div>
+          <div class="act-body">
+            <div class="act-title">ערב בבאזל — טיילת הריין</div>
+            <div class="act-desc">Rheinpromenade — שדרת הנהר עם נוף לגשר ולעיר העתיקה. אווירה מקסימה בקיץ.</div>
+            <div class="link-row">
+              <a href="https://maps.google.com/?q=Basel+Rhine+Promenade" target="_blank" class="btn-link btn-map">📍 טיילת הריין</a>
+              <a href="https://www.basel.com/en" target="_blank" class="btn-link btn-web">🌐 מידע על באזל</a>
+            </div>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="act-icon food">🍽️</div>
+          <div class="act-body">
+            <div class="act-title">ארוחת ערב — בריין באזל</div>
+            <div class="link-row">
+              <a href="https://www.tripadvisor.com/Restaurants-g187854-Basel.html" target="_blank" class="btn-link btn-rest">🍴 Zum Goldenen Sternen (1421!)</a>
+              <a href="https://www.tripadvisor.com/Restaurants-g187854-Basel.html" target="_blank" class="btn-link btn-ta">⭐ TripAdvisor</a>
+              <a href="https://maps.google.com/?q=Restaurants+Basel+Old+Town" target="_blank" class="btn-link btn-rest">🍴 מסעדות באזל</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+      <div class="hotel-footer">
+        <a href="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1c/8d/32/1a/hotel-d.jpg?w=600&h=400&s=1" target="_blank" class="hotel-footer-img-link">
+          <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1c/8d/32/1a/hotel-d.jpg?w=600&h=400&s=1" alt="Hôtel D – באזל" class="hotel-footer-img" onerror="this.parentElement.style.display='none'">
+        </a>
+        <div class="hotel-footer-info">
+          <span class="hotel-footer-label">🛏️ לינה: Hôtel D – באזל</span>
+          <div class="hotel-footer-links">
+            <a href="https://www.hoteld.ch/" target="_blank" class="btn-link btn-web" style="font-size:0.7rem;">🌐 אתר</a>
+            <a href="https://maps.google.com/maps?daddr=Hotel+D+Basel" target="_blank" class="btn-link btn-map" style="font-size:0.7rem;">📍 ניווט</a>
+            <a href="https://www.tripadvisor.com/Hotel_Review-g187854-d7662893-Reviews-Hotel_d-Basel.html" target="_blank" class="btn-link btn-ta" style="font-size:0.7rem;">⭐ TripAdvisor</a>
+          </div>
+        </div>
+      </div>
+    <!-- Day 10 - Europa Park -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-label">יום ראשון 23/08 — Europa Park 🎢</div>
+        <span class="day-badge blue">יום 10</span>
+      </div>
+
+      <div class="tip-box">
+        <span class="tip-box-icon">⚡</span>
+        <span>הזמינו כרטיסים מראש באינטרנט — זול יותר ועוקפים תור בכניסה. הפארק בגרמניה (Rust) — 45 דקות מבאזל. פתוח 09:00–18:00+ בקיץ. הביאו נעלי ספורט!</span>
+      </div>
+
+      <div class="activities">
+        <div class="activity">
+          <div class="act-icon activity">🎢</div>
+          <div class="act-body">
+            <div class="act-title">Europa Park — יום שלם</div>
+            <div class="act-desc">הפארק הגדול ביותר בגרמניה, שני בגודלו באירופה. מחיר כ-€62 מבוגר, €54 ילד.</div>
+            <div class="link-row">
+              <a href="https://www.europapark.de/en/tickets" target="_blank" class="btn-link btn-ticket">🎫 כרטיסים מקוונים</a>
+              <a href="https://maps.google.com/?q=Europa+Park+Rust+Germany" target="_blank" class="btn-link btn-map">📍 מפה (גרמניה)</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="activity">
+          <div class="act-icon activity">🔀</div>
+          <div class="act-body">
+            <div class="act-title">פיצול לפי גיל</div>
+            <div class="split-grid">
+              <div class="split-card">
+                <div class="split-label">👶 ילדים</div>
+                <div class="split-item">Arthur (VR), Pirates in Batavia, Atlantica SuperSplash</div>
+              </div>
+              <div class="split-card">
+                <div class="split-label">🎢 נוער</div>
+                <div class="split-item">Voltron (חדש!), Silver Star, Blue Fire, Wodan</div>
+              </div>
+            </div>
+            <div class="split-grid" style="margin-top:0.5rem;">
+              <div class="split-card">
+                <div class="split-label">👴 סבא וסבתא</div>
+                <div class="split-item">מופעים, רכבת פנימית, מונורייל, מסעדות</div>
+              </div>
+              <div class="split-card">
+                <div class="split-label">💡 טיפ</div>
+                <div class="split-item">קבעו נקודת מפגש כל שעתיים — הפארק ענק!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+      <div class="hotel-footer">
+        <a href="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1c/8d/32/1a/hotel-d.jpg?w=600&h=400&s=1" target="_blank" class="hotel-footer-img-link">
+          <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1c/8d/32/1a/hotel-d.jpg?w=600&h=400&s=1" alt="Hôtel D – באזל" class="hotel-footer-img" onerror="this.parentElement.style.display='none'">
+        </a>
+        <div class="hotel-footer-info">
+          <span class="hotel-footer-label">🛏️ לינה: Hôtel D – באזל</span>
+          <div class="hotel-footer-links">
+            <a href="https://www.hoteld.ch/" target="_blank" class="btn-link btn-web" style="font-size:0.7rem;">🌐 אתר</a>
+            <a href="https://maps.google.com/maps?daddr=Hotel+D+Basel" target="_blank" class="btn-link btn-map" style="font-size:0.7rem;">📍 ניווט</a>
+            <a href="https://www.tripadvisor.com/Hotel_Review-g187854-d7662893-Reviews-Hotel_d-Basel.html" target="_blank" class="btn-link btn-ta" style="font-size:0.7rem;">⭐ TripAdvisor</a>
+          </div>
+        </div>
+      </div>
+<!-- ═══════════ ZURICH ═══════════ -->
+<div id="zurich" class="section-anchor">
+  <div class="section-divider"><span>ציריך</span></div>
+
+  <div class="city-block">
+        <div class="city-title" style="background: linear-gradient(135deg, #0a1828 0%, #1a3a5a 100%)">
+      <div class="city-title-inner">
+        <span class="city-emoji">🌊</span>
+        <div>
+          <div class="city-name">ציריך (Zürich)</div>
+          <div class="city-dates">24–26 באוגוסט · 2 לילות</div>
+        </div>
+    </div>
+    </div>
+    <div class="city-hotel">
+      <span class="city-hotel-icon">🏨</span>
+      <a href="https://www.helmhaus.com/" target="_blank">Boutique Hotel Helmhaus ↗</a>
+      <a href="https://maps.google.com/?q=Hotel+Helmhaus+Zurich" target="_blank" class="btn-link btn-map" style="font-size:0.7rem;">📍 מפה</a>
+    
+      <a href="https://www.accuweather.com/en/ch/zurich/316950/weather-forecast/316950" target="_blank" class="btn-link btn-weather" style="font-size:0.7rem;">🌤️ מזג אוויר</a>
+    </div>
+
+    <!-- Day 11 -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-label">יום שני 24/08 — באזל → ציריך (דרך Rapperswil)</div>
+        <span class="day-badge">יום 11</span>
+      </div>
+      <div class="activities">
+        <div class="activity">
+          <div class="act-icon sight">🏰</div>
+          <div class="act-body">
+            <div class="act-title">Rapperswil — עיר הורדים</div>
+            <div class="act-desc">עיירה ימי-ביניימית על אגם ציריך. הטירה מהמאה ה-13, טיילת האגם, גשר עץ ישן. שווה עצירה!</div>
+            <div class="link-row">
+              <a href="https://maps.google.com/?q=Rapperswil+Castle+Switzerland" target="_blank" class="btn-link btn-map">📍 הטירה</a>
+              <a href="https://maps.google.com/?q=Rapperswil+Old+Town" target="_blank" class="btn-link btn-map">📍 העיר העתיקה</a>
+            </div>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="act-icon sight">🏛️</div>
+          <div class="act-body">
+            <div class="act-title">ערב — ציריך העתיקה (Altstadt)</div>
+            <div class="act-desc">שכונת Niederdorf, Grossmünster ו-Fraumünster (חלונות שאגאל!), Lindenhügel</div>
+            <div class="link-row">
+              <a href="https://maps.google.com/?q=Zurich+Altstadt+Old+Town" target="_blank" class="btn-link btn-map">📍 Altstadt</a>
+              <a href="https://www.fraumuenster.ch/" target="_blank" class="btn-link btn-web">🌐 Fraumünster (שאגאל)</a>
+            </div>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="act-icon food">🍽️</div>
+          <div class="act-body">
+            <div class="act-title">ארוחת ערב בציריך</div>
+            <div class="link-row">
+              <a href="https://www.zeughauskeller.ch/en/" target="_blank" class="btn-link btn-rest">🍴 Zeughauskeller (1487!)</a>
+              <a href="https://www.tripadvisor.com/Restaurants-g188113-Zurich.html" target="_blank" class="btn-link btn-ta">⭐ TripAdvisor</a>
+              <a href="https://www.tripadvisor.com/Restaurants-g188113-Zurich.html" target="_blank" class="btn-link btn-rest">🍴 Zunfthaus (מסורתי)</a>
+              <a href="https://www.tripadvisor.com/Restaurants-g188113-Zurich.html" target="_blank" class="btn-link btn-ta">⭐ TripAdvisor</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+      <div class="hotel-footer">
+        <a href="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/10/6b/2c/f5/boutique-hotel-helmhaus.jpg?w=600&h=400&s=1" target="_blank" class="hotel-footer-img-link">
+          <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/10/6b/2c/f5/boutique-hotel-helmhaus.jpg?w=600&h=400&s=1" alt="Boutique Hotel Helmhaus — ציריך" class="hotel-footer-img" onerror="this.parentElement.style.display='none'">
+        </a>
+        <div class="hotel-footer-info">
+          <span class="hotel-footer-label">🛏️ לינה: Boutique Hotel Helmhaus — ציריך</span>
+          <div class="hotel-footer-links">
+            <a href="https://www.helmhaus.com/" target="_blank" class="btn-link btn-web" style="font-size:0.7rem;">🌐 אתר</a>
+            <a href="https://maps.google.com/maps?daddr=Hotel+Helmhaus+Zurich" target="_blank" class="btn-link btn-map" style="font-size:0.7rem;">📍 ניווט</a>
+            <a href="https://www.tripadvisor.com/Hotel_Review-g188113-d301564-Reviews-Boutique_Hotel_Helmhaus-Zurich.html" target="_blank" class="btn-link btn-ta" style="font-size:0.7rem;">⭐ TripAdvisor</a>
+          </div>
+        </div>
+      </div>
+    <!-- Day 12 -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-label">יום שלישי 25/08 — Rhine Falls + Lindt + Uetliberg</div>
+        <span class="day-badge blue">יום 12</span>
+      </div>
+      <div class="activities">
+        <div class="activity">
+          <div class="act-icon sight">🌊</div>
+          <div class="act-body">
+            <div class="act-title">מפלי הריין (Rhine Falls) — הגדולים בצפון אירופה</div>
+            <div class="act-desc">150 מ' רוחב, 23 מ' גובה — עוצמה אדירה! סירת מנוע אל האי הצלעי — מומלץ מאוד. CHF 5 כניסה לסירה.</div>
+            <div class="link-row">
+              <a href="https://www.rhinefalls.com/en/" target="_blank" class="btn-link btn-ticket">🎫 מידע וכרטיסים</a>
+              <a href="https://maps.google.com/?q=Rhine+Falls+Schaffhausen+Switzerland" target="_blank" class="btn-link btn-map">📍 מפה</a>
+            </div>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="act-icon food">🍫</div>
+          <div class="act-body">
+            <div class="act-title">Lindt Home of Chocolate — מוזיאון שוקולד</div>
+            <div class="act-desc">מוזיאון אינטראקטיבי ענק עם מפל שוקולד (9 מ' גובה!). מקנייה, טעימות, סיורים. CHF 19. הזמינו מראש!</div>
+            <div class="link-row">
+              <a href="https://www.lindt-home-of-chocolate.com/en/" target="_blank" class="btn-link btn-ticket">🎫 כרטיסים Lindt</a>
+              <a href="https://maps.google.com/?q=Lindt+Home+of+Chocolate+Zürich" target="_blank" class="btn-link btn-map">📍 מפה</a>
+            </div>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="act-icon activity">🌄</div>
+          <div class="act-body">
+            <div class="act-title">Uetliberg — תצפית על ציריך (872 מ')</div>
+            <div class="act-desc">רכבת ישירה מציריך HB — 23 דקות. תצפית 360° על ציריך, האגם והאלפים. כניסה חופשית!</div>
+            <div class="link-row">
+              <a href="https://maps.google.com/?q=Uetliberg+Zurich+Switzerland" target="_blank" class="btn-link btn-map">📍 מפה</a>
+              <a href="https://www.sbb.ch/en" target="_blank" class="btn-link btn-ticket">🚂 רכבת SBB</a>
+            </div>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="act-icon activity">🚢</div>
+          <div class="act-body">
+            <div class="act-title">חלופה רגועה — שיט באגם ציריך</div>
+            <div class="act-desc">אם עייפות — שיט קצר על האגם בסיום היום, חזרה לרגל לעיר. מרגיע ומרהיב.</div>
+            <div class="link-row">
+              <a href="https://www.zsg.ch/en/" target="_blank" class="btn-link btn-ticket">🎫 שיט אגם ציריך</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+      <div class="hotel-footer">
+        <a href="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/10/6b/2c/f5/boutique-hotel-helmhaus.jpg?w=600&h=400&s=1" target="_blank" class="hotel-footer-img-link">
+          <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/10/6b/2c/f5/boutique-hotel-helmhaus.jpg?w=600&h=400&s=1" alt="Boutique Hotel Helmhaus — ציריך" class="hotel-footer-img" onerror="this.parentElement.style.display='none'">
+        </a>
+        <div class="hotel-footer-info">
+          <span class="hotel-footer-label">🛏️ לינה: Boutique Hotel Helmhaus — ציריך</span>
+          <div class="hotel-footer-links">
+            <a href="https://www.helmhaus.com/" target="_blank" class="btn-link btn-web" style="font-size:0.7rem;">🌐 אתר</a>
+            <a href="https://maps.google.com/maps?daddr=Hotel+Helmhaus+Zurich" target="_blank" class="btn-link btn-map" style="font-size:0.7rem;">📍 ניווט</a>
+            <a href="https://www.tripadvisor.com/Hotel_Review-g188113-d301564-Reviews-Boutique_Hotel_Helmhaus-Zurich.html" target="_blank" class="btn-link btn-ta" style="font-size:0.7rem;">⭐ TripAdvisor</a>
+          </div>
+        </div>
+      </div>
+
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-label">יום רביעי 26/08 — ציריך → טיסה חזרה 🏠</div>
+        <span class="day-badge alt">יום 13</span>
+      </div>
+      <div class="activities">
+        <div class="activity">
+          <div class="act-icon food">☕</div>
+          <div class="act-body">
+            <div class="act-title">קפה בוקר ליד האגם</div>
+            <div class="act-desc">אחד הקפה הכי נוף בשוויץ — Strandbad Mythenquai או Café Zürichhorn</div>
+            <div class="link-row">
+              <a href="https://maps.google.com/?q=Lake+Zurich+Promenade+Café" target="_blank" class="btn-link btn-map">📍 מפה</a>
+            </div>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="act-icon sight">🛍️</div>
+          <div class="act-body">
+            <div class="act-title">סיבוב קצר + קניות אחרונות</div>
+            <div class="act-desc">Bahnhofstrasse — הרחוב הקמעונאי הכי יקר בעולם. Spüngli לשוקולד אחרון!</div>
+            <div class="link-row">
+              <a href="https://www.spruengli.ch/" target="_blank" class="btn-link btn-rest">🍫 Confiserie Sprüngli</a>
+              <a href="https://www.tripadvisor.com/Restaurants-g188113-Zurich.html" target="_blank" class="btn-link btn-ta">⭐ TripAdvisor</a>
+              <a href="https://maps.google.com/?q=Bahnhofstrasse+Zurich" target="_blank" class="btn-link btn-map">📍 Bahnhofstrasse</a>
+            </div>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="act-icon transport">✈️</div>
+          <div class="act-body">
+            <div class="act-title">נסיעה ברכב לשדה התעופה ציריך</div>
+            <div class="act-desc">כ-15 דקות מהמלון לנמל התעופה. החזרת רכב שכור — בדקו את נקודת ההחזרה מראש. מומלץ להגיע 3 שעות מראש לטיסות בינלאומיות.</div>
+            <div class="link-row">
+              <a href="https://maps.google.com/maps?saddr=Hotel+Helmhaus+Zurich&daddr=Zurich+Airport" target="_blank" class="btn-link btn-map">📍 ניווט: Hotel Helmhaus ← שדה התעופה</a>
+              <a href="https://www.flughafen-zuerich.ch/en/" target="_blank" class="btn-link btn-web">🌐 נמל תעופה ציריך</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hotel-footer">
+        <a href="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/10/6b/2c/f5/boutique-hotel-helmhaus.jpg?w=600&h=400&s=1" target="_blank" class="hotel-footer-img-link">
+          <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/10/6b/2c/f5/boutique-hotel-helmhaus.jpg?w=600&h=400&s=1" alt="Boutique Hotel Helmhaus — ציריך" class="hotel-footer-img" onerror="this.parentElement.style.display='none'">
+        </a>
+        <div class="hotel-footer-info">
+          <span class="hotel-footer-label">🛏️ לינה: Boutique Hotel Helmhaus — ציריך</span>
+          <div class="hotel-footer-links">
+            <a href="https://www.helmhaus.com/" target="_blank" class="btn-link btn-web" style="font-size:0.7rem;">🌐 אתר</a>
+            <a href="https://maps.google.com/maps?daddr=Hotel+Helmhaus+Zurich" target="_blank" class="btn-link btn-map" style="font-size:0.7rem;">📍 ניווט</a>
+            <a href="https://www.tripadvisor.com/Hotel_Review-g188113-d301564-Reviews-Boutique_Hotel_Helmhaus-Zurich.html" target="_blank" class="btn-link btn-ta" style="font-size:0.7rem;">⭐ TripAdvisor</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ HOTELS TABLE ═══════════ -->
+<div id="hotels" class="section-anchor">
+  <div class="section-divider"><span>טבלת מלונות</span></div>
+  <div class="hotel-table-wrap">
+    <div class="hotel-table-title">🏨 כל המלונות במסלול</div>
+
+    <div class="hotel-row">
+      <div class="hotel-dates-col">14–16/08</div>
+      <div class="hotel-info">
+        <div class="hotel-city">לוצרן</div>
+        <div class="hotel-name">Hotel Continental Park</div>
+        <div class="hotel-links">
+          <a href="https://www.hotelcontinental.ch/" target="_blank" class="btn-link btn-web">🌐 אתר</a>
+          <a href="https://maps.google.com/?q=Hotel+Continental+Park+Lucerne" target="_blank" class="btn-link btn-map">📍 מפה</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hotel-row">
+      <div class="hotel-dates-col">16–18/08</div>
+      <div class="hotel-info">
+        <div class="hotel-city">צרמט</div>
+        <div class="hotel-name">Backstage Hotel Serviced Apartments</div>
+        <div class="hotel-links">
+          <a href="https://www.backstagehotel.ch/" target="_blank" class="btn-link btn-web">🌐 אתר</a>
+          <a href="https://maps.google.com/?q=Backstage+Hotel+Zermatt" target="_blank" class="btn-link btn-map">📍 מפה</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hotel-row">
+      <div class="hotel-dates-col">18–22/08</div>
+      <div class="hotel-info">
+        <div class="hotel-city">אינטרלאקן</div>
+        <div class="hotel-name">Boutique Hotel Bellevue</div>
+        <div class="hotel-links">
+          <a href="https://www.hotel-bellevue-interlaken.ch/" target="_blank" class="btn-link btn-web">🌐 אתר</a>
+          <a href="https://maps.google.com/?q=Hotel+Bellevue+Interlaken" target="_blank" class="btn-link btn-map">📍 מפה</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hotel-row">
+      <div class="hotel-dates-col">22–24/08</div>
+      <div class="hotel-info">
+        <div class="hotel-city">באזל</div>
+        <div class="hotel-name">Hôtel D – Basel</div>
+        <div class="hotel-links">
+          <a href="https://www.hoteld.ch/" target="_blank" class="btn-link btn-web">🌐 אתר</a>
+          <a href="https://maps.google.com/?q=Hotel+D+Basel" target="_blank" class="btn-link btn-map">📍 מפה</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hotel-row">
+      <div class="hotel-dates-col">24–26/08</div>
+      <div class="hotel-info">
+        <div class="hotel-city">ציריך</div>
+        <div class="hotel-name">Boutique Hotel Helmhaus</div>
+        <div class="hotel-links">
+          <a href="https://www.helmhaus.com/" target="_blank" class="btn-link btn-web">🌐 אתר</a>
+          <a href="https://maps.google.com/?q=Hotel+Helmhaus+Zurich" target="_blank" class="btn-link btn-map">📍 מפה</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ WEATHER BACKUP ═══════════ -->
+<div id="weather" class="section-anchor">
+  <div class="section-divider"><span>תוכניות גיבוי — מזג אוויר</span></div>
+  <div class="weather-table-wrap">
+    <div class="weather-table-title">🌤️ מה עושים לפי מזג האוויר</div>
+    <div class="weather-row">
+      <div class="weather-cond">☀️ שמש מושלמת</div>
+      <div class="weather-act">Jungfraujoch — "גג אירופה". הצאו לפני 08:00 להימנע מתורים ועננות צהריים</div>
+    </div>
+    <div class="weather-row">
+      <div class="weather-cond">🌤️ ראות טובה</div>
+      <div class="weather-act">Schynige Platte — גן פרחי אלפיני ונוף עצום, פחות עמוס מ-Jungfraujoch</div>
+    </div>
+    <div class="weather-row">
+      <div class="weather-cond">⛅ עננות חלקית</div>
+      <div class="weather-act">Lauterbrunnen + Mürren + Trümmelbach Falls — מרהיב גם בעננות, המפלים לא תלויים בשמש</div>
+    </div>
+    <div class="weather-row">
+      <div class="weather-cond">🌧️ גשם</div>
+      <div class="weather-act">Ballenberg (מקורה חלקית) + Aare Gorge — שתיהן עובדות גם בגשם בינוני</div>
+    </div>
+    <div class="weather-row">
+      <div class="weather-cond">😴 עייפות</div>
+      <div class="weather-act">לוותר על Harder Kulm ביום הגעה לאינטרלאקן — זה בסדר גמור!</div>
+    </div>
+  </div>
+
+  <div class="tip-box" style="margin: 0.75rem 1rem 0;">
+    <span class="tip-box-icon">📱</span>
+    <span>אפליקציית מזג אוויר מומלצת לשוויץ: <strong>MeteoSwiss</strong> — הכי מדויקת לאלפים. גם <strong>SBB Mobile</strong> לכל לוחות הרכבות בזמן אמת.</span>
+  </div>
+
+  <div class="tip-box" style="margin: 0.5rem 1rem 1.5rem;">
+    <span class="tip-box-icon">💳</span>
+    <span>שקלו <strong>Swiss Travel Pass</strong> ל-10 ימים — מכסה רכבות, אוטובוסים, שיטים ומוזיאונים רבים. לקבוצה של 10 החיסכון משמעותי. <a href="https://www.swiss-pass.ch/en/" target="_blank" style="color:#92400e;">swiss-pass.ch</a></span>
+  </div>
+</div>
+
+</div><!-- end container -->
+
+<!-- BACK TO TOP -->
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  window.addEventListener('scroll', function() {
+    document.getElementById('backTop').classList.toggle('visible', window.scrollY > 400);
+  });
+
+  const tabs = document.querySelectorAll('.nav-tab');
+  const sections = ['lucerne','zermatt','interlaken','basel','zurich','hotels','weather'];
+
+  window.addEventListener('scroll', function() {
+    let current = '';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top <= 80) current = id;
+    });
+    tabs.forEach(t => {
+      t.classList.toggle('active', t.getAttribute('href') === '#' + current);
+    });
+  });
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', function(e) {
+      tabs.forEach(t => t.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
